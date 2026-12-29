@@ -709,10 +709,7 @@
   </div>
 
   <script>
-    // =========================================================================
-    // HIER DEINE GOOGLE APPS SCRIPT WEB-APP-URL (/exec) EINTRAGEN:
-    // =========================================================================
-    const API_URL = 'HIER_DEINE_APPS_SCRIPT_WEB_APP_URL_EINFUEGEN';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbx2Sb8ou7HT1yJCzjkWvLNVWsVs-TrW48jYDH23AGTuqbXoN-Jy9KwTvuUZDAZS6Pf2/exec';
 
     const AUTOSAVE_SECONDS = 60;
     const LBS_TO_KG = 0.45359237;
@@ -759,12 +756,6 @@
     }
 
     window.onload = async () => {
-      if (!API_URL || API_URL.includes('HIER_DEINE_')) {
-        document.getElementById('exerciseList').innerHTML =
-          '<div class="loading">⚠️ Bitte trage zuerst deine Google Apps Script Web-App-URL in <code>index.html</code> bei <code>API_URL</code> ein.</div>';
-        return;
-      }
-
       try {
         const data = await apiGet();
         exercises = data.exercises || [];
